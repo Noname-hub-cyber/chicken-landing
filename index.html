@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chicken Road Promo</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    video {
+      margin-top: 40px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    #play-btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 20px;
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Loading game preview...</h1>
+
+  <video id="promoVideo" controls autoplay muted playsinline>
+    <source id="videoSource" src="" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <br>
+  <button id="play-btn" onclick="window.location.href='https://apphubzone.zone/VVZw7P?external_id={USER_ID}'">
+    Play Now
+  </button>
+
+  <script>
+    // Базовая проверка на ботов
+    const bots = ['facebook', 'meta', 'bot', 'crawler', 'preview', 'telegram'];
+    const ua = navigator.userAgent.toLowerCase();
+    const isBot = bots.some(bot => ua.includes(bot));
+
+    const whiteVideo = 'https://files.catbox.moe/d4xeuy.mp4';
+    const blackVideo = 'https://files.catbox.moe/hyde35.mov';
+
+    document.getElementById('videoSource').src = isBot ? whiteVideo : blackVideo;
+    document.getElementById('promoVideo').load();
+  </script>
+
+</body>
+</html>
